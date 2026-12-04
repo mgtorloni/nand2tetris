@@ -2,6 +2,7 @@ import cocotb
 from cocotb.types import LogicArray
 from cocotb.triggers import Timer
 from itertools import islice, product
+from collections.abc import Iterable
 import random
 
 all_16bit_ints = range(1 << 16)
@@ -17,7 +18,7 @@ sample_h = rng.sample(all_16bit_ints, 20)
 
 
 def generate_cases(*inputs: Iterable[int], expression):
-    output = list()
+    output = []
     combos = islice(
         product(*inputs), 200
     )  # I will deem that if a test passed 200 different tests I can be confident the gate is ok
