@@ -1,0 +1,9 @@
+[project]
+name = "tests"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14,<3.15" # cocotb is not stable for 3.15 and above
+dependencies = [
+    "cocotb>=2.1.0",
+]

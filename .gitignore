@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[codz]
+*$py.class
+.venv/
+
+# Rust
+/target/
+**/*.rs.bk
+
+# HDL simulation / build artifacts
+sim_build/
+rtl/sim/
