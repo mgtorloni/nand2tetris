@@ -10,4 +10,4 @@ __pycache__/
 
 # HDL simulation / build artifacts
 sim_build/
-rtl/sim/
+rtl/sim
