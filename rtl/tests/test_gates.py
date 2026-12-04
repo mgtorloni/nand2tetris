@@ -89,27 +89,18 @@ async def test_OR(dut, case: tuple[int, int, int]):
 
 @cocotb.test()
 @cocotb.parametrize(
-    (
-        "case",
-        generate_cases(
-            *((0, 1),) * 8,
-            expression=lambda a, b, c, d, e, f, g, h: a | b | c | d | e | f | g | h,
-        ),
-    ),
+    ("case", [(v, int(v != 0)) for v in range(256)]),
 )
 async def test_OR8(dut, case):
-    a_val, b_val, c_val, d_val, e_val, f_val, g_val, h_val, expected_out = case
-    dut.a.value = a_val
-    dut.b.value = b_val
-    dut.c.value = c_val
-    dut.d.value = d_val
-    dut.e.value = e_val
-    dut.f.value = f_val
-    dut.g.value = g_val
-    dut.h.value = h_val
+    in_val, expected_out = case
+    getattr(
+        dut, "in"
+    ).value = (
+        in_val  # in is a special keyword so we need to do this instead of dut.in.value
+    )
     await Timer(1, unit="ns")
     assert int(dut.y.value) == expected_out, (
-        f"Expected {expected_out} when a = {a_val}, b = {b_val}, c = {c_val}, d = {d_val}, e = {e_val}, f = {f_val}, g = {g_val}, h = {h_val}, got {dut.y.value}"
+        f"Expected {expected_out} when in = {in_val}, got {dut.y.value}"
     )
 
 

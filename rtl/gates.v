@@ -56,14 +56,7 @@ module OR (
 endmodule
 
 module OR8 (
-    input  a,
-    input  b,
-    input  c,
-    input  d,
-    input  e,
-    input  f,
-    input  g,
-    input  h,
+    input [7:0] in,
     output y
 );
   wire ab_out;
@@ -73,23 +66,23 @@ module OR8 (
   wire gh_out;
   wire efgh_out;
   OR u_ab (
-      .a(a),
-      .b(b),
+      .a(in[0]),
+      .b(in[1]),
       .y(ab_out)
   );
   OR u_cd (
-      .a(c),
-      .b(d),
+      .a(in[2]),
+      .b(in[3]),
       .y(cd_out)
   );
   OR u_ef (
-      .a(e),
-      .b(f),
+      .a(in[4]),
+      .b(in[5]),
       .y(ef_out)
   );
   OR u_gh (
-      .a(g),
-      .b(h),
+      .a(in[6]),
+      .b(in[7]),
       .y(gh_out)
   );
   OR u_abcd (
