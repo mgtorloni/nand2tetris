@@ -17,16 +17,19 @@ sample_g = rng.sample(all_16bit_ints, 20)
 sample_h = rng.sample(all_16bit_ints, 20)
 
 
-def generate_cases(*inputs: Iterable[int], expression):
-    output = []
-    combos = islice(
-        product(*inputs), 200
-    )  # I will deem that if a test passed 200 different tests I can be confident the gate is ok
+def exhaustive_cases(*pools, expression):
+    cases = []
+    for inputs in product(*pools):
+        cases.append((*inputs, expression(*inputs)))
+    return cases
 
-    for combo in combos:
-        expected = expression(*combo)
-        output.append((*combo, expected))
-    return output
+
+def random_cases(*pools, expression, count=200):
+    cases = []
+    for _ in range(count):
+        inputs = [rng.choice(pool) for pool in pools]
+        cases.append((*inputs, expression(*inputs)))
+    return cases
 
 
 # --- gates.v ---
@@ -185,7 +188,7 @@ async def test_DMUX(dut, case: tuple[int, int, int, int]):
     (
         (
             "case",
-            generate_cases(
+            exhaustive_cases(
                 ((0, 1), (1, 0), (1, 1), (0, 0)),
                 (0, 1),
                 expression=lambda sel, in_val: (
@@ -226,7 +229,7 @@ async def test_DMUX4(dut, case):
     (
         (
             "case",
-            generate_cases(
+            exhaustive_cases(
                 (
                     (0, 0, 1),
                     (0, 1, 0),
@@ -287,7 +290,7 @@ async def test_DMUX8(dut, case):
 
 
 @cocotb.test()
-@cocotb.parametrize(("case", generate_cases(sample_a, expression=lambda a: 0xFFFF - a)))
+@cocotb.parametrize(("case", random_cases(sample_a, expression=lambda a: 0xFFFF - a)))
 async def test_NOT16(dut, case):
     a_val, expected_out = case
     dut.a.value = a_val
@@ -299,7 +302,7 @@ async def test_NOT16(dut, case):
 
 @cocotb.test()
 @cocotb.parametrize(
-    (("case", generate_cases(sample_a, sample_b, expression=lambda a, b: a & b)))
+    (("case", random_cases(sample_a, sample_b, expression=lambda a, b: a & b)))
 )
 async def test_AND16(dut, case):
     a_val, b_val, expected_out = case
@@ -313,7 +316,7 @@ async def test_AND16(dut, case):
 
 @cocotb.test()
 @cocotb.parametrize(
-    (("case", generate_cases(sample_a, sample_b, expression=lambda a, b: a | b)))
+    (("case", random_cases(sample_a, sample_b, expression=lambda a, b: a | b)))
 )
 async def test_OR16(dut, case):
     a_val, b_val, expected_out = case
@@ -327,7 +330,7 @@ async def test_OR16(dut, case):
 
 @cocotb.test()
 @cocotb.parametrize(
-    (("case", generate_cases(sample_a, sample_b, expression=lambda a, b: a ^ b)))
+    (("case", random_cases(sample_a, sample_b, expression=lambda a, b: a ^ b)))
 )
 async def test_XOR16(dut, case):
     a_val, b_val, expected_out = case
@@ -344,7 +347,7 @@ async def test_XOR16(dut, case):
     (
         (
             "case",
-            generate_cases(
+            random_cases(
                 sample_a,
                 sample_b,
                 (0, 1),
@@ -369,7 +372,7 @@ async def test_MUX16(dut, case):
     (
         (
             "case",
-            generate_cases(
+            random_cases(
                 sample_a,
                 sample_b,
                 sample_c,
@@ -406,7 +409,7 @@ async def test_MUX4_16(dut, case):
     (
         (
             "case",
-            generate_cases(
+            random_cases(
                 sample_a,
                 sample_b,
                 sample_c,
