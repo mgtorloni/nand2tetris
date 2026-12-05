@@ -21,7 +21,7 @@ def discover_modules(verilog_files: list[Path]) -> list[str]:
 
 def main() -> None:
     sim = os.getenv("SIM", "icarus")
-    sources = [RTL_DIR / "gates.v", RTL_DIR / "gates15.v"]
+    sources = [RTL_DIR / "gates.v", RTL_DIR / "gates16.v"]
     modules = discover_modules(sources)
 
     gate_tests = {gate: f"test_{gate}" for gate in modules}
