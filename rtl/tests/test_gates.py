@@ -290,7 +290,9 @@ async def test_DMUX8(dut, case):
 
 
 @cocotb.test()
-@cocotb.parametrize(("case", random_cases(sample_a, expression=lambda a: 0xFFFF - a)))
+@cocotb.parametrize(
+    ("case", random_cases(sample_a, expression=lambda a: 0xFFFF - a))
+)  # By the way this only works because sample_a is always unsigned. In this case we have that if a bit of a is 0 then 1-0 = 1 so we flipped from 0 to 1 and we flip from one to 0 similarly. If we know that a might be signed we could instead do 0xFFFF-(a & 0xFFFF) the masking here is necessary because python is unusual in a way that it will put an arbitrary amount of 1s in front of negative numbers, (-5 = ...111111011) so subtracting naively the way we are doing would add instead and lead to overflown bits. For 16 bits -5 becomes 1111_1111_1111_1011 and 1111_1111_1111_1111 - 1111_1111_1111_1011 = 0000_0000_0000_0100 = 4
 async def test_NOT16(dut, case):
     a_val, expected_out = case
     dut.a.value = a_val
