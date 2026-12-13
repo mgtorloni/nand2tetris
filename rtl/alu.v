@@ -109,8 +109,8 @@ module ALU (
       .y(out_is_not_0)
   );
   NOT u_out_is_0 (
-      .in(out_is_not_0),
-      .y (zr)
+      .a(out_is_not_0),
+      .y(zr)
   );
 
 endmodule
