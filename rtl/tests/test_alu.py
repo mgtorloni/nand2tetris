@@ -14,29 +14,31 @@ sample_y = rng.sample(all_16bit_ints, 20)
     (
         "case",
         [
-            (random.choice(sample_x), random.choice(sample_y), 1, 0, 1, 0, 1, 0),
-            (random.choice(sample_x), random.choice(sample_y), 1, 1, 1, 1, 1, 1),
-            (random.choice(sample_x), random.choice(sample_y), 1, 1, 1, 0, 1, 0),
-            (random.choice(sample_x), random.choice(sample_y), 0, 0, 1, 1, 0, 0),
-            (random.choice(sample_x), random.choice(sample_y), 1, 1, 0, 0, 0, 0),
-            (random.choice(sample_x), random.choice(sample_y), 0, 0, 1, 1, 0, 1),
-            (random.choice(sample_x), random.choice(sample_y), 1, 1, 0, 0, 0, 1),
-            (random.choice(sample_x), random.choice(sample_y), 0, 0, 1, 1, 1, 1),
-            (random.choice(sample_x), random.choice(sample_y), 1, 1, 0, 0, 1, 1),
-            (random.choice(sample_x), random.choice(sample_y), 0, 1, 1, 1, 1, 1),
-            (random.choice(sample_x), random.choice(sample_y), 1, 1, 0, 1, 1, 1),
-            (random.choice(sample_x), random.choice(sample_y), 0, 0, 1, 1, 1, 0),
-            (random.choice(sample_x), random.choice(sample_y), 1, 1, 0, 0, 1, 0),
-            (random.choice(sample_x), random.choice(sample_y), 0, 0, 0, 0, 1, 0),
-            (random.choice(sample_x), random.choice(sample_y), 0, 1, 0, 0, 1, 1),
-            (random.choice(sample_x), random.choice(sample_y), 0, 0, 0, 1, 1, 1),
-            (random.choice(sample_x), random.choice(sample_y), 0, 0, 0, 0, 0, 0),
-            (random.choice(sample_x), random.choice(sample_y), 0, 1, 0, 1, 0, 1),
+            (1, 0, 1, 0, 1, 0),
+            (1, 1, 1, 1, 1, 1),
+            (1, 1, 1, 0, 1, 0),
+            (0, 0, 1, 1, 0, 0),
+            (1, 1, 0, 0, 0, 0),
+            (0, 0, 1, 1, 0, 1),
+            (1, 1, 0, 0, 0, 1),
+            (0, 0, 1, 1, 1, 1),
+            (1, 1, 0, 0, 1, 1),
+            (0, 1, 1, 1, 1, 1),
+            (1, 1, 0, 1, 1, 1),
+            (0, 0, 1, 1, 1, 0),
+            (1, 1, 0, 0, 1, 0),
+            (0, 0, 0, 0, 1, 0),
+            (0, 1, 0, 0, 1, 1),
+            (0, 0, 0, 1, 1, 1),
+            (0, 0, 0, 0, 0, 0),
+            (0, 1, 0, 1, 0, 1),
         ],
     )
 )
-async def test_ALU(dut, case: tuple[int, int, int, int, int, int, int, int]):
-    x, y, zx, zy, nx, ny, f, no = case
+async def test_ALU(dut, case: tuple[int, int, int, int, int, int]):
+    zx, zy, nx, ny, f, no = case
+    x = rng.choice(sample_x)
+    y = rng.choice(sample_y)
     dut.x.value = x
     dut.y.value = y
     dut.zx.value = zx
@@ -63,11 +65,9 @@ async def test_ALU(dut, case: tuple[int, int, int, int, int, int, int, int]):
         expected_out = x & y
     if no:
         expected_out = 0xFFFF - (expected_out & 0xFFFF)
-    if expected_out == 0:
-        expected_zr = 1
-    msb = (expected_out >> 15) & 1
-    if msb:  # in two's complement when the msb is 1 that means the number is negative
-        expected_ng = 1
+
+    expected_zr = int(expected_out == 0)
+    expected_ng = (expected_out >> 15) & 1
 
     await Timer(1, unit="ns")
 
