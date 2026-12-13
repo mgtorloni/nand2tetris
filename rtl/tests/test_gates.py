@@ -186,22 +186,20 @@ async def test_DMUX(dut, case: tuple[int, int, int, int]):
 @cocotb.test()
 @cocotb.parametrize(
     (
-        (
-            "case",
-            exhaustive_cases(
-                ((0, 1), (1, 0), (1, 1), (0, 0)),
-                (0, 1),
-                expression=lambda sel, in_val: (
-                    (in_val, 0, 0, 0)
-                    if (sel == (0, 0))
-                    else (0, in_val, 0, 0)
-                    if (sel == (0, 1))
-                    else (0, 0, in_val, 0)
-                    if (sel == (1, 0))
-                    else (0, 0, 0, in_val)
-                ),
+        "case",
+        exhaustive_cases(
+            ((0, 1), (1, 0), (1, 1), (0, 0)),
+            (0, 1),
+            expression=lambda sel, in_val: (
+                (in_val, 0, 0, 0)
+                if (sel == (0, 0))
+                else (0, in_val, 0, 0)
+                if (sel == (0, 1))
+                else (0, 0, in_val, 0)
+                if (sel == (1, 0))
+                else (0, 0, 0, in_val)
             ),
-        )
+        ),
     )
 )
 async def test_DMUX4(dut, case):
@@ -227,39 +225,37 @@ async def test_DMUX4(dut, case):
 @cocotb.test()
 @cocotb.parametrize(
     (
-        (
-            "case",
-            exhaustive_cases(
-                (
-                    (0, 0, 1),
-                    (0, 1, 0),
-                    (0, 1, 1),
-                    (1, 0, 1),
-                    (1, 0, 0),
-                    (1, 1, 0),
-                    (0, 0, 0),
-                    (1, 1, 1),
-                ),
-                (0, 1),
-                expression=lambda sel, in_val: (
-                    (in_val, 0, 0, 0, 0, 0, 0, 0)
-                    if (sel == (0, 0, 0))
-                    else (0, in_val, 0, 0, 0, 0, 0, 0)
-                    if (sel == (0, 0, 1))
-                    else (0, 0, in_val, 0, 0, 0, 0, 0)
-                    if (sel == (0, 1, 0))
-                    else (0, 0, 0, in_val, 0, 0, 0, 0)
-                    if (sel == (0, 1, 1))
-                    else (0, 0, 0, 0, in_val, 0, 0, 0)
-                    if (sel == (1, 0, 0))
-                    else (0, 0, 0, 0, 0, in_val, 0, 0)
-                    if (sel == (1, 0, 1))
-                    else (0, 0, 0, 0, 0, 0, in_val, 0)
-                    if (sel == (1, 1, 0))
-                    else (0, 0, 0, 0, 0, 0, 0, in_val)
-                ),
+        "case",
+        exhaustive_cases(
+            (
+                (0, 0, 1),
+                (0, 1, 0),
+                (0, 1, 1),
+                (1, 0, 1),
+                (1, 0, 0),
+                (1, 1, 0),
+                (0, 0, 0),
+                (1, 1, 1),
             ),
-        )
+            (0, 1),
+            expression=lambda sel, in_val: (
+                (in_val, 0, 0, 0, 0, 0, 0, 0)
+                if (sel == (0, 0, 0))
+                else (0, in_val, 0, 0, 0, 0, 0, 0)
+                if (sel == (0, 0, 1))
+                else (0, 0, in_val, 0, 0, 0, 0, 0)
+                if (sel == (0, 1, 0))
+                else (0, 0, 0, in_val, 0, 0, 0, 0)
+                if (sel == (0, 1, 1))
+                else (0, 0, 0, 0, in_val, 0, 0, 0)
+                if (sel == (1, 0, 0))
+                else (0, 0, 0, 0, 0, in_val, 0, 0)
+                if (sel == (1, 0, 1))
+                else (0, 0, 0, 0, 0, 0, in_val, 0)
+                if (sel == (1, 1, 0))
+                else (0, 0, 0, 0, 0, 0, 0, in_val)
+            ),
+        ),
     )
 )
 async def test_DMUX8(dut, case):
@@ -304,7 +300,7 @@ async def test_NOT16(dut, case):
 
 @cocotb.test()
 @cocotb.parametrize(
-    (("case", random_cases(sample_a, sample_b, expression=lambda a, b: a & b)))
+    ("case", random_cases(sample_a, sample_b, expression=lambda a, b: a & b))
 )
 async def test_AND16(dut, case):
     a_val, b_val, expected_out = case
@@ -318,7 +314,7 @@ async def test_AND16(dut, case):
 
 @cocotb.test()
 @cocotb.parametrize(
-    (("case", random_cases(sample_a, sample_b, expression=lambda a, b: a | b)))
+    ("case", random_cases(sample_a, sample_b, expression=lambda a, b: a | b))
 )
 async def test_OR16(dut, case):
     a_val, b_val, expected_out = case
@@ -332,7 +328,7 @@ async def test_OR16(dut, case):
 
 @cocotb.test()
 @cocotb.parametrize(
-    (("case", random_cases(sample_a, sample_b, expression=lambda a, b: a ^ b)))
+    ("case", random_cases(sample_a, sample_b, expression=lambda a, b: a ^ b))
 )
 async def test_XOR16(dut, case):
     a_val, b_val, expected_out = case
@@ -347,15 +343,13 @@ async def test_XOR16(dut, case):
 @cocotb.test()
 @cocotb.parametrize(
     (
-        (
-            "case",
-            random_cases(
-                sample_a,
-                sample_b,
-                (0, 1),
-                expression=lambda a, b, sel: a if (sel == 0) else b,
-            ),
-        )
+        "case",
+        random_cases(
+            sample_a,
+            sample_b,
+            (0, 1),
+            expression=lambda a, b, sel: a if (sel == 0) else b,
+        ),
     )
 )
 async def test_MUX16(dut, case):
@@ -372,25 +366,23 @@ async def test_MUX16(dut, case):
 @cocotb.test()
 @cocotb.parametrize(
     (
-        (
-            "case",
-            random_cases(
-                sample_a,
-                sample_b,
-                sample_c,
-                sample_d,
-                ((0, 0), (0, 1), (1, 0), (1, 1)),
-                expression=lambda a, b, c, d, sel: (
-                    a
-                    if (sel == (0, 0))
-                    else b
-                    if (sel == (0, 1))
-                    else c
-                    if (sel == (1, 0))
-                    else d
-                ),
+        "case",
+        random_cases(
+            sample_a,
+            sample_b,
+            sample_c,
+            sample_d,
+            ((0, 0), (0, 1), (1, 0), (1, 1)),
+            expression=lambda a, b, c, d, sel: (
+                a
+                if (sel == (0, 0))
+                else b
+                if (sel == (0, 1))
+                else c
+                if (sel == (1, 0))
+                else d
             ),
-        )
+        ),
     )
 )
 async def test_MUX4_16(dut, case):
@@ -409,46 +401,44 @@ async def test_MUX4_16(dut, case):
 @cocotb.test()
 @cocotb.parametrize(
     (
-        (
-            "case",
-            random_cases(
-                sample_a,
-                sample_b,
-                sample_c,
-                sample_d,
-                sample_e,
-                sample_f,
-                sample_g,
-                sample_h,
-                (
-                    (0, 0, 1),
-                    (0, 1, 0),
-                    (0, 1, 1),
-                    (1, 0, 1),
-                    (1, 0, 0),
-                    (1, 1, 0),
-                    (0, 0, 0),
-                    (1, 1, 1),
-                ),
-                expression=lambda a, b, c, d, e, f, g, h, sel: (
-                    a
-                    if (sel == (0, 0, 0))
-                    else b
-                    if (sel == (0, 0, 1))
-                    else c
-                    if (sel == (0, 1, 0))
-                    else d
-                    if (sel == (0, 1, 1))
-                    else e
-                    if (sel == (1, 0, 0))
-                    else f
-                    if (sel == (1, 0, 1))
-                    else g
-                    if (sel == (1, 1, 0))
-                    else h
-                ),
+        "case",
+        random_cases(
+            sample_a,
+            sample_b,
+            sample_c,
+            sample_d,
+            sample_e,
+            sample_f,
+            sample_g,
+            sample_h,
+            (
+                (0, 0, 1),
+                (0, 1, 0),
+                (0, 1, 1),
+                (1, 0, 1),
+                (1, 0, 0),
+                (1, 1, 0),
+                (0, 0, 0),
+                (1, 1, 1),
             ),
-        )
+            expression=lambda a, b, c, d, e, f, g, h, sel: (
+                a
+                if (sel == (0, 0, 0))
+                else b
+                if (sel == (0, 0, 1))
+                else c
+                if (sel == (0, 1, 0))
+                else d
+                if (sel == (0, 1, 1))
+                else e
+                if (sel == (1, 0, 0))
+                else f
+                if (sel == (1, 0, 1))
+                else g
+                if (sel == (1, 1, 0))
+                else h
+            ),
+        ),
     )
 )
 async def test_MUX8_16(dut, case):
